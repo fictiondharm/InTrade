@@ -1,0 +1,550 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Lora:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-base: #F9F9F7;
+  --bg-subtle: #F5F5F5;
+  --bg-muted: #E5E5E0;
+  --text-primary: #111111;
+  --text-secondary: #525252;
+  --text-muted: #737373;
+  --border: #111111;
+  --border-light: #E5E5E0;
+  --accent: #CC0000;
+  --accent-light: rgba(204, 0, 0, 0.08);
+}
+
+/* ── Sharp Corners ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border-radius: 0 !important;
+}
+
+html { scroll-behavior: smooth; }
+
+/* ── Newsprint Body ── */
+body {
+  font-family: 'Inter', 'Helvetica Neue', sans-serif;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.5;
+  font-size: 15px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='4' height='4' viewBox='0 0 4 4'%3E%3Cpath fill='%23111111' fill-opacity='0.04' d='M1 3h1v1H1V3zm2-2h1v1H3V1z'%3E%3C/path%3E%3C/svg%3E");
+}
+
+/* ── Typography ── */
+.font-display {
+  font-family: 'Playfair Display', 'Times New Roman', serif;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+.font-body {
+  font-family: 'Lora', Georgia, serif;
+}
+.font-sans {
+  font-family: 'Inter', 'Helvetica Neue', sans-serif;
+}
+.font-mono {
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.label-uppercase {
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+.headline-xl {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 6vw, 5.5rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+}
+
+.headline-lg {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.headline-md {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* ── Newsprint Divider ── */
+.divider-ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px 0;
+  color: var(--text-muted);
+}
+.divider-ornament::before,
+.divider-ornament::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+.divider-ornament span {
+  font-family: 'Playfair Display', serif;
+  font-size: 16px;
+  letter-spacing: 0.5em;
+}
+
+/* ── Newsprint Grid Card ── */
+.card-news {
+  background: var(--bg-base);
+  border: 1px solid var(--border);
+  padding: 20px;
+  transition: all 0.2s ease-out;
+}
+.card-news:hover {
+  background: var(--bg-subtle);
+}
+.card-news:hover .hard-shadow-hover {
+  box-shadow: 4px 4px 0px 0px var(--border);
+  transform: translate(-2px, -2px);
+}
+
+/* ── Hard Shadow Hover ── */
+.hard-shadow-hover {
+  transition: box-shadow 0.15s ease-out, transform 0.15s ease-out;
+}
+.hard-shadow-hover:hover {
+  box-shadow: 4px 4px 0px 0px var(--border);
+  transform: translate(-2px, -2px);
+}
+
+/* ── Newsprint Buttons ── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: var(--text-primary);
+  color: var(--bg-base);
+  border: 1px solid var(--border);
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.2s ease-out;
+  border-radius: 0 !important;
+}
+.btn-primary:hover {
+  background: var(--bg-base);
+  color: var(--text-primary);
+}
+.btn-primary:active {
+  box-shadow: 4px 4px 0px 0px var(--border);
+  transform: translate(-2px, -2px);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 20px;
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  font-family: 'Inter', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  cursor: pointer;
+  transition: all 0.2s ease-out;
+  border-radius: 0 !important;
+}
+.btn-secondary:hover {
+  background: var(--text-primary);
+  color: var(--bg-base);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  background: transparent;
+  color: var(--text-secondary);
+  border: none;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease-out;
+  border-radius: 0 !important;
+}
+.btn-ghost:hover {
+  background: var(--bg-muted);
+  color: var(--text-primary);
+}
+
+/* ── Newsprint Badges ── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border: 1px solid var(--border);
+}
+.badge-red { background: var(--accent); color: white; border-color: var(--accent); }
+.badge-black { background: var(--text-primary); color: var(--bg-base); }
+.badge-gray { background: var(--bg-muted); color: var(--text-secondary); }
+.badge-outline { background: transparent; color: var(--text-primary); }
+
+/* ── Newsprint Tabs ── */
+.tab-bar {
+  display: flex;
+  border-bottom: 2px solid var(--border);
+  gap: 0;
+  overflow-x: auto;
+}
+.tab-item {
+  padding: 12px 24px;
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease-out;
+  margin-bottom: -2px;
+}
+.tab-item:hover { color: var(--text-primary); }
+.tab-item.active {
+  color: var(--text-primary);
+  border-bottom-color: var(--accent);
+}
+
+/* ── Newsprint Progress Bar ── */
+.progress-bar {
+  height: 6px;
+  background: var(--bg-muted);
+  border: 1px solid var(--border-light);
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: var(--text-primary);
+  transition: width 0.8s ease-out;
+}
+.progress-bar-fill.accent { background: var(--accent); }
+.progress-bar-fill.green { background: #2D5016; }
+.progress-bar-fill.red { background: var(--accent); }
+
+/* ── Newsprint Table ── */
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'Inter', sans-serif;
+}
+.data-table thead th {
+  padding: 10px 16px;
+  text-align: left;
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  border-bottom: 2px solid var(--border);
+  border-right: 1px solid var(--border-light);
+  background: var(--bg-muted);
+}
+.data-table thead th:last-child { border-right: none; }
+.data-table tbody td {
+  padding: 11px 16px;
+  font-size: 13px;
+  border-bottom: 1px solid var(--border-light);
+  border-right: 1px solid var(--border-light);
+  color: var(--text-primary);
+  font-family: 'Lora', serif;
+}
+.data-table tbody td:last-child { border-right: none; }
+.data-table tbody tr:hover td { background: var(--bg-subtle); }
+.data-table tbody tr:last-child td { border-bottom: none; }
+
+/* ── Newsprint Modal ── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 17, 17, 0.7);
+  z-index: 100;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 20px;
+  overflow-y: auto;
+}
+.modal-content {
+  background: var(--bg-base);
+  border: 1px solid var(--border);
+  max-width: 960px;
+  width: 100%;
+  max-height: 88vh;
+  overflow-y: auto;
+  margin: 40px auto;
+}
+.modal-header {
+  padding: 24px 28px 20px;
+  border-bottom: 2px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  position: sticky;
+  top: 0;
+  background: var(--bg-base);
+  z-index: 10;
+}
+.modal-close {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+  transition: all 0.15s ease-out;
+  flex-shrink: 0;
+  border-radius: 0 !important;
+}
+.modal-close:hover {
+  background: var(--text-primary);
+  color: var(--bg-base);
+}
+.modal-body { padding: 24px 28px 28px; }
+.modal-section { margin-bottom: 28px; }
+.modal-section:last-child { margin-bottom: 0; }
+
+/* ── Newsprint Section Title ── */
+.section-title {
+  font-family: 'Inter', sans-serif;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.section-title::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  background: var(--text-primary);
+  display: inline-block;
+}
+
+/* ── Newsprint Search Input ── */
+.search-input {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-base);
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  color: var(--text-primary);
+  transition: all 0.15s ease-out;
+  outline: none;
+}
+.search-input:focus {
+  border-color: var(--accent);
+  background: white;
+}
+.search-input::placeholder { color: var(--text-muted); }
+.search-input input {
+  border: none;
+  background: none;
+  outline: none;
+  font-size: 13px;
+  color: var(--text-primary);
+  font-family: 'Inter', sans-serif;
+  width: 100%;
+}
+
+/* ── Newsprint Filter Pills ── */
+.filter-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease-out;
+}
+.filter-pill:hover {
+  background: var(--bg-muted);
+  color: var(--text-primary);
+}
+.filter-pill.active {
+  background: var(--text-primary);
+  color: var(--bg-base);
+}
+
+/* ── Newsprint Live Indicator ── */
+.live-indicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+.live-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  animation: pulse 1.5s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+/* ── Grid Layout Utilities ── */
+.news-grid {
+  display: grid;
+  gap: 0;
+}
+.news-grid-2 { grid-template-columns: repeat(2, 1fr); }
+.news-grid-3 { grid-template-columns: repeat(3, 1fr); }
+.news-grid-4 { grid-template-columns: repeat(4, 1fr); }
+
+.cell-border-right { border-right: 1px solid var(--border); }
+.cell-border-bottom { border-bottom: 1px solid var(--border); }
+.cell-border-left { border-left: 1px solid var(--border); }
+.cell-border-top { border-top: 1px solid var(--border); }
+
+/* ── Info Icon ── */
+.info-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border: 1px solid var(--border-light);
+  font-family: 'Inter', sans-serif;
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: help;
+  transition: all 0.15s;
+}
+.info-icon:hover {
+  background: var(--text-primary);
+  color: var(--bg-base);
+  border-color: var(--text-primary);
+}
+
+/* ── Edition Metadata ── */
+.edition-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+/* ── Skeleton Loader ── */
+.skeleton {
+  background: var(--bg-muted);
+  position: relative;
+  overflow: hidden;
+}
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.6) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* ── Ticker ── */
+@keyframes ticker {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.ticker-wrap { animation: ticker 45s linear infinite; white-space: nowrap; }
+.ticker-wrap:hover { animation-play-state: paused; }
+
+/* ── Chart Bars ── */
+.chart-bar {
+  background: var(--text-primary);
+  transition: height 0.4s ease-out;
+}
+.chart-bar.accent { background: var(--accent); }
+.chart-bar.green { background: #2D5016; }
+.chart-bar.blue { background: #1F6C9F; }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .news-grid-2,
+  .news-grid-3,
+  .news-grid-4 {
+    grid-template-columns: 1fr;
+  }
+  .cell-border-right { border-right: none; }
+  .modal-header { padding: 16px 20px; }
+  .modal-body { padding: 16px 20px; }
+  .headline-xl { font-size: 2.5rem; }
+}
