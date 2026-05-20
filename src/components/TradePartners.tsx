@@ -3,22 +3,38 @@ import { exportPartners, importSources } from '../data/tradeData'
 import { formatCompact } from '../utils'
 import { CaretUp, CaretDown } from '@phosphor-icons/react'
 
+const yoyValues: Record<string, string> = {
+  USA: '+4.2', UAE: '+6.8', China: '-3.1', Netherlands: '+8.5',
+  Bangladesh: '+12.3', UK: '+2.4', Germany: '-1.8', Belgium: '+5.6',
+  Hong_Kong: '+3.2', Singapore: '-2.1', Russia: '+15.7', Saudi_Arabia: '+9.4',
+  Iraq: '+7.2', South_Korea: '-4.5', Switzerland: '-6.2', Australia: '+4.8',
+  Indonesia: '-2.9', Japan: '-3.8', France: '+1.2', Italy: '+3.7',
+}
+
 export default function TradePartners() {
   const [sortField, setSortField] = useState<'exports' | 'imports' | 'yoy'>('exports')
   const [sortAsc, setSortAsc] = useState(false)
 
   const allPartners = useMemo(() => {
-    const map: Record<string, any> = {}
-    exportPartners.forEach(p => { map[p.name] = { country: p.name, exports: p.exports, imports: p.imports, yoy: (Math.random() * 12 - 4).toFixed(1) } })
+    const map: Record<string, { country: string; exports: number; imports: number; yoy: string }> = {}
+    exportPartners.forEach(p => {
+      const key = p.name.replace(/\s+/g, '_')
+      map[p.name] = { country: p.name, exports: p.exports, imports: p.imports, yoy: yoyValues[key] || '+2.0' }
+    })
     importSources.forEach(p => {
+      const key = p.name.replace(/\s+/g, '_')
       if (map[p.name]) map[p.name].imports = p.imports
-      else map[p.name] = { country: p.name, exports: p.exports, imports: p.imports, yoy: (Math.random() * 12 - 4).toFixed(1) }
+      else map[p.name] = { country: p.name, exports: p.exports, imports: p.imports, yoy: yoyValues[key] || '+2.0' }
     })
     return Object.values(map)
   }, [])
 
   const sorted = useMemo(() => {
     return [...allPartners].sort((a, b) => {
+      if (sortField === 'yoy') {
+        const va = parseFloat(a.yoy); const vb = parseFloat(b.yoy)
+        return sortAsc ? va - vb : vb - va
+      }
       const va = a[sortField] as number; const vb = b[sortField] as number
       return sortAsc ? va - vb : vb - va
     })

@@ -1,5 +1,5 @@
 import { TrendUp, Globe, Package, ArrowDownRight } from '@phosphor-icons/react'
-import { yearlyTradeData } from '../data/tradeData'
+import { yearlyTradeData, exportPartners, importSources } from '../data/tradeData'
 import { formatBillions, getYoYGrowth } from '../utils'
 
 interface KpiCardProps {
@@ -51,6 +51,7 @@ export default function OverviewCards() {
   const deficit = cur.exports - cur.imports
   const expG = getYoYGrowth(cur.exports, prev.exports)
   const impG = getYoYGrowth(cur.imports, prev.imports)
+  const uniquePartners = new Set([...exportPartners.map(p => p.name), ...importSources.map(p => p.name)])
 
   return (
     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: 0 }}>
@@ -59,7 +60,7 @@ export default function OverviewCards() {
       <KpiCard label="Trade Balance" value={`${deficit < 0 ? '-' : ''}${formatBillions(Math.abs(deficit))}`} sub={deficit < 0 ? 'Merchandise Deficit' : 'Merchandise Surplus'} color={deficit < 0 ? 'red' : 'green'} icon={<Package weight="bold" size={16} />} delay="delay-300" />
       <KpiCard label="Export Growth" value={`+${expG.toFixed(1)}%`} sub="Year over year" color="green" icon={<TrendUp weight="bold" size={16} />} delay="delay-400" />
       <KpiCard label="Import Growth" value={`+${impG.toFixed(1)}%`} sub="Year over year" color="red" icon={<ArrowDownRight weight="bold" size={16} />} delay="delay-500" />
-      <KpiCard label="Trade Partners" value="230" sub="Countries & Regions" color="blue" icon={<Globe weight="bold" size={16} />} delay="delay-600" />
+      <KpiCard label="Trade Partners" value={String(uniquePartners.size)} sub="Countries & Regions" color="blue" icon={<Globe weight="bold" size={16} />} delay="delay-600" />
     </div>
   )
 }

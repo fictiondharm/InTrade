@@ -15,16 +15,40 @@ import DataSourcesPanel from './components/DataSourcesPanel'
 import CategoryModal from './components/CategoryModal'
 import StatesTab from './components/StatesTab'
 import PortsTab from './components/PortsTab'
+import HeaderSearch from './components/HeaderSearch'
+import CountryModal from './components/CountryModal'
+import BuyerSellerPanel from './components/BuyerSellerPanel'
+import CommodityDrillPanel from './components/CommodityDrillPanel'
+import ApiConfig from './components/ApiConfig'
+import HSCodeSearch from './components/HSCodeSearch'
+import { SearchItem } from './data/searchIndex'
 
 export default function App() {
   const [showDashboard, setShowDashboard] = useState(false)
   const [activeTab, setActiveTab] = useState<TabName>('Overview')
   const [selectedCategory, setSelectedCategory] = useState<string | null>(null)
   const [categoryType, setCategoryType] = useState<'export' | 'import'>('export')
+  const [showCountryModal, setShowCountryModal] = useState(false)
+  const [showBuyerSellerPanel, setShowBuyerSellerPanel] = useState(false)
+  const [drillItem, setDrillItem] = useState<SearchItem | null>(null)
+  const [showApiConfig, setShowApiConfig] = useState(false)
+  const [showHSCodeSearch, setShowHSCodeSearch] = useState(false)
 
   const handleCategoryClick = (id: string) => {
     setCategoryType(activeTab === 'Imports' ? 'import' : 'export')
     setSelectedCategory(id)
+  }
+
+  const handleSearchSelect = (item: SearchItem) => {
+    if (item.type === 'category' || item.type === 'commodity') {
+      setDrillItem(item)
+    } else if (item.type === 'country') {
+      setShowCountryModal(true)
+    } else if (item.type === 'port') {
+      setActiveTab('Ports')
+    } else if (item.type === 'state') {
+      setActiveTab('States')
+    }
   }
 
   if (!showDashboard) {
@@ -34,7 +58,7 @@ export default function App() {
   return (
     <div style={{ minHeight: '100dvh', background: 'var(--bg-base)', color: 'var(--text-primary)', fontFamily: "'Inter', sans-serif" }}>
 
-      {/* HEADER - Newspaper masthead style */}
+      {/* HEADER */}
       <header style={{ borderBottom: '2px solid var(--border)', background: 'rgba(249,249,247,0.97)', position: 'sticky', top: 0, zIndex: 40 }}>
         <div style={{ maxWidth: 1280, margin: '0 auto', padding: '0 24px' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '12px 0 10px', borderBottom: '1px solid var(--border-light)' }}>
@@ -52,13 +76,39 @@ export default function App() {
                 <div className="edition-meta">FY 2024-25 | Vol. 1</div>
               </div>
             </div>
-            <div className="live-indicator">
-              <div className="live-dot" />
-              <span>Live Data</span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
+              <HeaderSearch onSelect={handleSearchSelect} />
+              <button
+                onClick={() => setShowCountryModal(true)}
+                style={{ padding: '8px 12px', border: '1px solid var(--border)', background: 'none', cursor: 'pointer', fontFamily: "'Inter', sans-serif", fontSize: 12, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.08em' }}
+              >
+                Countries
+              </button>
+              <button
+                onClick={() => setShowBuyerSellerPanel(true)}
+                style={{ padding: '8px 12px', border: '1px solid var(--border)', background: 'none', cursor: 'pointer', fontFamily: "'Inter', sans-serif", fontSize: 12, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.08em' }}
+              >
+                Buyers & Sellers
+              </button>
+              <button
+                onClick={() => setShowHSCodeSearch(true)}
+                style={{ padding: '8px 12px', border: '1px solid var(--border)', background: 'none', cursor: 'pointer', fontFamily: "'Inter', sans-serif", fontSize: 12, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.08em' }}
+              >
+                HSN Lookup
+              </button>
+              <button
+                onClick={() => setShowApiConfig(true)}
+                style={{ padding: '8px 12px', border: '1px solid var(--border)', background: 'none', cursor: 'pointer', fontFamily: "'Inter', sans-serif", fontSize: 12, fontWeight: 600, textTransform: 'uppercase', letterSpacing: '0.08em' }}
+              >
+                API Config
+              </button>
+              <div className="live-indicator">
+                <div className="live-dot" />
+                <span>Live Data</span>
+              </div>
             </div>
           </div>
 
-          {/* NEWSPRINT TABS */}
           <nav className="tab-bar">
             {TABS.map(tab => (
               <button
@@ -84,7 +134,6 @@ export default function App() {
           <OverviewCards />
         </div>
 
-        {/* Two-column newsprint grid */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(420px, 1fr))', gap: 0, border: '1px solid var(--border)' }}>
           {(activeTab === 'Overview' || activeTab === 'Trends') && (
             <>
@@ -146,7 +195,7 @@ export default function App() {
         )}
       </main>
 
-      {/* FOOTER - Edition style */}
+      {/* FOOTER */}
       <footer style={{ borderTop: '3px solid var(--border)', background: 'var(--text-primary)', color: 'var(--bg-base)' }}>
         <div style={{ maxWidth: 1280, margin: '0 auto', padding: '24px' }}>
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, flexWrap: 'wrap' }}>
@@ -177,6 +226,12 @@ export default function App() {
           onClose={() => setSelectedCategory(null)}
         />
       )}
+
+      {showCountryModal && <CountryModal onClose={() => setShowCountryModal(false)} />}
+      {showBuyerSellerPanel && <BuyerSellerPanel onClose={() => setShowBuyerSellerPanel(false)} />}
+      {drillItem && <CommodityDrillPanel item={drillItem} onClose={() => setDrillItem(null)} />}
+      {showApiConfig && <ApiConfig onClose={() => setShowApiConfig(false)} />}
+      {showHSCodeSearch && <HSCodeSearch onClose={() => setShowHSCodeSearch(false)} />}
     </div>
   )
 }
